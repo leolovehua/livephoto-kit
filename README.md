@@ -4,8 +4,12 @@ Read and write the metadata that makes a JPEG and a MOV behave as **one Apple Li
 
 Zero dependencies. Works in Node 18+, no native modules, no network.
 
+Not on npm yet, so run it straight from the repo:
+
 ```bash
-npx livephoto-kit inspect IMG_0001.JPG IMG_0001.MOV
+git clone https://github.com/leolovehua/livephoto-kit
+cd livephoto-kit
+node bin/livephoto.js inspect IMG_0001.JPG IMG_0001.MOV
 ```
 
 ```
@@ -75,19 +79,28 @@ The plist does not carry the pairing — it only states which version of the com
 
 ## Install
 
-```bash
-npm install livephoto-kit
-# or run the CLI without installing
-npx livephoto-kit --help
+No install step: it is plain ESM with no dependencies. Clone the repo and either call the CLI with `node bin/livephoto.js`, or import the entry point directly:
+
+```js
+import { inspectPair } from "./livephoto-kit/src/index.js";
 ```
+
+Published to npm as soon as the API settles — until then, pin to a commit.
 
 ## CLI
 
 ```bash
-livephoto inspect photo.jpg              # one file: what does it carry?
-livephoto inspect photo.jpg video.mov    # both: do they pair?
-livephoto id                             # fresh identifier
-livephoto build --image cover.jpg --video clip.mov -o out
+node bin/livephoto.js inspect photo.jpg              # one file: what does it carry?
+node bin/livephoto.js inspect photo.jpg video.mov    # both: do they pair?
+node bin/livephoto.js id                             # fresh identifier
+node bin/livephoto.js build --image cover.jpg --video clip.mov -o out
+```
+
+Symlink it if you want the short form:
+
+```bash
+ln -s "$PWD/bin/livephoto.js" /usr/local/bin/livephoto
+livephoto inspect IMG_0001.JPG IMG_0001.MOV
 ```
 
 `build` writes a three-file package:
@@ -115,7 +128,7 @@ out/cover.pvt/
 ## API
 
 ```js
-import { inspectPair, buildPair, newIdentifier } from "livephoto-kit";
+import { inspectPair, buildPair, newIdentifier } from "./livephoto-kit/src/index.js";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const image = readFileSync("cover.jpg");
@@ -135,8 +148,8 @@ writeFileSync("out.mov", out.video);
 Lower-level pieces are exported too:
 
 ```js
-import { readIdentifier, writeIdentifier } from "livephoto-kit/jpeg";
-import { injectIdentifier, readDuration, topBoxes } from "livephoto-kit/mov";
+import { readIdentifier, writeIdentifier } from "./livephoto-kit/src/jpeg.js";
+import { injectIdentifier, readDuration, topBoxes } from "./livephoto-kit/src/mov.js";
 ```
 
 ---
