@@ -191,7 +191,11 @@ Honest scope, so you don't find out the hard way:
 
 ## Tests
 
+Clone the repo first (the published file list excludes `test/`), then:
+
 ```bash
+git clone https://github.com/leolovehua/livephoto-kit
+cd livephoto-kit
 npm test
 ```
 
