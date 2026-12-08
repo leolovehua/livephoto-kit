@@ -6,7 +6,13 @@ Read and write the metadata that makes a JPEG and a MOV behave as **one Apple Li
 
 Zero dependencies. Works in Node 18+, no native modules, no network.
 
-Not on npm yet, so run it straight from the repo:
+Not on npm yet, so run it straight from GitHub:
+
+```bash
+npx github:leolovehua/livephoto-kit inspect IMG_0001.JPG IMG_0001.MOV
+```
+
+No npx? Clone it:
 
 ```bash
 git clone https://github.com/leolovehua/livephoto-kit
