@@ -1,5 +1,7 @@
 # livephoto-kit
 
+[![test](https://github.com/leolovehua/livephoto-kit/actions/workflows/test.yml/badge.svg)](https://github.com/leolovehua/livephoto-kit/actions/workflows/test.yml)
+
 Read and write the metadata that makes a JPEG and a MOV behave as **one Apple Live Photo**.
 
 Zero dependencies. Works in Node 18+, no native modules, no network.

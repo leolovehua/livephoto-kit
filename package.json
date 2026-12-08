@@ -9,7 +9,8 @@
   "exports": {
     ".": "./src/index.js",
     "./jpeg": "./src/jpeg.js",
-    "./mov": "./src/mov.js"
+    "./mov": "./src/mov.js",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
@@ -20,6 +21,15 @@
   "engines": {
     "node": ">=18"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leolovehua/livephoto-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/leolovehua/livephoto-kit/issues"
+  },
+  "homepage": "https://getlivephoto.com/video-to-live-photo",
+  "author": "leolovehua",
   "scripts": {
     "test": "node test/run.js"
   },
