@@ -1,0 +1,37 @@
+{
+  "name": "livephoto-kit",
+  "version": "1.0.0",
+  "description": "Read and write Apple Live Photo pairing metadata (ContentIdentifier) in JPEG + MOV pairs. Zero dependencies.",
+  "type": "module",
+  "bin": {
+    "livephoto": "./bin/livephoto.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./jpeg": "./src/jpeg.js",
+    "./mov": "./src/mov.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "keywords": [
+    "live-photo",
+    "contentidentifier",
+    "apple",
+    "mov",
+    "quicktime",
+    "exif",
+    "metadata",
+    "ios"
+  ],
+  "license": "MIT"
+}
