@@ -6,7 +6,7 @@ Read and write the metadata that makes a JPEG and a MOV behave as **one Apple Li
 
 Zero dependencies. Works in Node 18+, no native modules, no network.
 
-Not on npm yet, so run it straight from GitHub:
+Not on the npm registry yet — install it from this repo:
 
 ```bash
 npx github:leolovehua/livephoto-kit inspect IMG_0001.JPG IMG_0001.MOV
@@ -87,28 +87,35 @@ The plist does not carry the pairing — it only states which version of the com
 
 ## Install
 
-No install step: it is plain ESM with no dependencies. Clone the repo and either call the CLI with `node bin/livephoto.js`, or import the entry point directly:
+Install straight from the repo — the package resolves as `livephoto-kit`, so imports look exactly like a registry install:
+
+```bash
+npm install github:leolovehua/livephoto-kit
+```
+
+```js
+import { inspectPair } from "livephoto-kit";
+```
+
+Because it is plain ESM with no dependencies, you can also skip `node_modules` entirely and import the source files from a clone:
 
 ```js
 import { inspectPair } from "./livephoto-kit/src/index.js";
 ```
 
-Published to npm as soon as the API settles — until then, pin to a commit.
-
 ## CLI
 
 ```bash
-node bin/livephoto.js inspect photo.jpg              # one file: what does it carry?
-node bin/livephoto.js inspect photo.jpg video.mov    # both: do they pair?
-node bin/livephoto.js id                             # fresh identifier
-node bin/livephoto.js build --image cover.jpg --video clip.mov -o out
+npx livephoto inspect photo.jpg              # after `npm install github:...`
+npx livephoto inspect photo.jpg video.mov    # both: do they pair?
+npx livephoto id                             # fresh identifier
+npx livephoto build --image cover.jpg --video clip.mov -o out
 ```
 
-Symlink it if you want the short form:
+Without installing anything, prefix with the GitHub spec:
 
 ```bash
-ln -s "$PWD/bin/livephoto.js" /usr/local/bin/livephoto
-livephoto inspect IMG_0001.JPG IMG_0001.MOV
+npx github:leolovehua/livephoto-kit inspect IMG_0001.JPG IMG_0001.MOV
 ```
 
 `build` writes a three-file package:
@@ -136,7 +143,7 @@ out/cover.pvt/
 ## API
 
 ```js
-import { inspectPair, buildPair, newIdentifier } from "./livephoto-kit/src/index.js";
+import { inspectPair, buildPair, newIdentifier } from "livephoto-kit";
 import { readFileSync, writeFileSync } from "node:fs";
 
 const image = readFileSync("cover.jpg");
@@ -156,8 +163,8 @@ writeFileSync("out.mov", out.video);
 Lower-level pieces are exported too:
 
 ```js
-import { readIdentifier, writeIdentifier } from "./livephoto-kit/src/jpeg.js";
-import { injectIdentifier, readDuration, topBoxes } from "./livephoto-kit/src/mov.js";
+import { readIdentifier, writeIdentifier } from "livephoto-kit/jpeg";
+import { injectIdentifier, readDuration, topBoxes } from "livephoto-kit/mov";
 ```
 
 ---
